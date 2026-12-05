@@ -1,7 +1,9 @@
 
 # Portfolio Website 
 
-Visit my portfolio website at [www.ryansoeyadi.com](https://ryansoeyadi.com/). This is a Next.js 13 application built with TypeScript, React, and Tailwind CSS. The application is hooked up to Sanity Studio where I have defined schemas to update information easily.
+The [homepage](https://ryansoeyadi.com/) features four portfolio designs. Their templates and assets live in `portfolio/`. Both `yarn dev` and `yarn build` generate the static pages.
+
+The [original portfolio](https://ryansoeyadi.com/portfolio) runs on Next.js and uses the existing Sanity Studio at `/admin`.
 
 
 ## 🔗 Contact
