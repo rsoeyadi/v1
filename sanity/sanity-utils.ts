@@ -40,7 +40,11 @@ export async function getJobs(): Promise<Job[]> {
             company,
             position,    
             dates,            
-            "images": image[].asset->url, 
+            "images": coalesce((image[].asset->{
+                "src": url,
+                "width": coalesce(metadata.dimensions.width, 0),
+                "height": coalesce(metadata.dimensions.height, 0)
+            })[defined(src)], []),
             description,
             "technologies": coalesce(technologies, []),
         }`,

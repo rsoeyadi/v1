@@ -6,6 +6,10 @@ html {
     @apply tracking-tight;
 }
 
+body {
+    font-family: var(--inter-common), var(--inter-complete), sans-serif;
+}
+
 @media (prefers-reduced-motion: no-preference) {
     html {
         scroll-behavior: smooth;

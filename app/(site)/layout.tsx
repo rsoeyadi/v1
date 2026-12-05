@@ -2,6 +2,7 @@ import React from "react";
 import Head from "next/head";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { Provider } from "../components/Provider";
 import "./globals.css";
 
@@ -67,7 +68,14 @@ export const metadata: Metadata = {
   },
 };
 
-const inter = Inter({ subsets: ["latin"] });
+// Keep the complete Inter character set available for multilingual CMS content.
+const inter = Inter({ preload: false, variable: "--inter-complete" });
+const interCommon = localFont({
+  src: "./fonts/inter-common.woff2",
+  weight: "100 900",
+  variable: "--inter-common",
+  adjustFontFallback: false,
+});
 
 export default function RootLayout({
   children,
@@ -97,7 +105,7 @@ export default function RootLayout({
         />
       </Head>
       <body
-        className={`${inter.className} mx-auto min-h-screen max-w-screen-xl px-6 md:px-12 lg:px-24 py-12 md:py-20 lg:py-0 dark:text-slate-300`}
+        className={`${interCommon.variable} ${inter.variable} mx-auto min-h-screen max-w-screen-xl px-6 md:px-12 lg:px-24 py-12 md:py-20 lg:py-0 dark:text-slate-300`}
       >
         <Provider>{children}</Provider>
       </body>

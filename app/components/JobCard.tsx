@@ -1,12 +1,13 @@
 import { PortableText } from "@portabletext/react";
 import Image from "next/image";
-import { PortableTextBlock } from "sanity";
+import type { PortableTextBlock } from "sanity";
+import type { Job } from "@/types/Job";
 
 interface JobCardProps {
   company: string;
   position: string;
   description: PortableTextBlock[];
-  imgSource: string[];
+  imgSource: Job["images"];
   imgAlt: string;
   dates: string[];
   technologies: string[];
@@ -29,14 +30,9 @@ export default function JobCard({
   dates,
   technologies,
 }: JobCardProps) {
-  const commonImageProps = {
-    src: imgSource[0],
-    alt: imgAlt,
-    width: 0,
-    height: 0,
-    sizes: "100vw",
-    style: { width: "100%", height: "auto" },
-  };
+  const [lightImage, darkImage] = imgSource;
+  // Match the page gutters, the gap between columns, and the 1280px layout cap.
+  const sizes = "(min-width: 1024px) calc(min(640px, 50vw) - 6.5rem), (min-width: 860px) calc(50vw - 3.5rem), calc(100vw - 3rem)";
 
   return (
     <div
@@ -44,25 +40,26 @@ export default function JobCard({
       key={position}
       tabIndex={0}
     >
-      {imgSource.length > 1 ? (
-        // Both variants stay laid out (opacity toggle, not display) so they
-        // lazy-load together and the theme switch doesn't wait on a fetch.
+      {lightImage && (
         <div className="grid">
           <Image
-            {...commonImageProps}
-            className="col-start-1 row-start-1 transition-opacity duration-300 dark:opacity-0"
+            {...lightImage}
+            sizes={sizes}
+            quality={78}
             alt={imgAlt}
+            className={`col-start-1 row-start-1 h-auto w-full${darkImage ? " transition-opacity duration-300 dark:opacity-0" : ""}`}
           />
-          <Image
-            {...commonImageProps}
-            src={imgSource[1]}
-            className="col-start-1 row-start-1 opacity-0 transition-opacity duration-300 dark:opacity-100"
-            alt={imgAlt}
-            aria-hidden
-          />
+          {darkImage && (
+            <Image
+              {...darkImage}
+              sizes={sizes}
+              quality={78}
+              alt=""
+              aria-hidden
+              className="col-start-1 row-start-1 h-auto w-full opacity-0 transition-opacity duration-300 dark:opacity-100"
+            />
+          )}
         </div>
-      ) : (
-        <Image {...commonImageProps} alt={imgAlt} />
       )}
 
       <div className="px-6 py-4">

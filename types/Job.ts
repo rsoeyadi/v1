@@ -6,7 +6,7 @@ export type Job = {
   company: string;
   position: string;
   dates: string[];
-  images: string[];
+  images: { src: string; width: number; height: number }[];
   description: PortableTextBlock[];
   technologies: string[];
 };
