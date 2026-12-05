@@ -1,7 +1,7 @@
 import { Metadata } from "next";
-import About from "@/app/components/About";
-import Experience from "@/app/components/Experience";
-import Hero from "@/app/components/Hero";
+import About from "../components/About";
+import Experience from "../components/Experience";
+import Hero from "../components/Hero";
 
 export const metadata: Metadata = {
   title: "Ryan Soeyadi's Portfolio",
