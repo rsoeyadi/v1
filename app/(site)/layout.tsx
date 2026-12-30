@@ -68,7 +68,7 @@ export const metadata: Metadata = {
   },
 };
 
-// Keep the complete Inter character set available for multilingual CMS content.
+// Keep the complete Inter character set available for multilingual text.
 const inter = Inter({ preload: false, variable: "--inter-complete" });
 const interCommon = localFont({
   src: "./fonts/inter-common.woff2",

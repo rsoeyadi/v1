@@ -1,12 +1,10 @@
-import { getProfileImage } from "@/sanity/sanity-utils";
+import { portrait } from "@/app/data/portfolio";
 import SocialLinks from "./SocialLinks";
 import Image from "next/image";
 import Navigation from "./Navigation";
 import DarkModeButton from "./DarkMode";
 
-export default async function Hero() {
-  const { name: imageName, image: url } = await getProfileImage();
-
+export default function Hero() {
   return (
     <>
       <div
@@ -25,8 +23,8 @@ export default async function Hero() {
         </div>
         <div className="mt-5">
           <Image
-            src={url}
-            alt={imageName}
+            src={portrait.src}
+            alt={portrait.alt}
             className="aspect-square rounded-full object-cover"
             width={200}
             height={200}

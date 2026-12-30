@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import About from "../components/About";
+import { about } from "../data/portfolio";
 import Experience from "../components/Experience";
 import Hero from "../components/Hero";
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const sections = [
-    { id: "about", title: "About", component: <About /> },
+    { id: "about", title: "About", component: <div tabIndex={0}>{about}</div> },
     { id: "experience", title: "Experience", component: <Experience /> },
   ];
 

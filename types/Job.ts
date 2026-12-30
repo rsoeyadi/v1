@@ -1,12 +1,17 @@
-import { PortableTextBlock } from "sanity";
+type JobImage = {
+  src: string;
+  width: number;
+  height: number;
+};
 
 export type Job = {
-  _id: string;
-  createdAt: Date;
   company: string;
   position: string;
-  dates: string[];
-  images: { src: string; width: number; height: number }[];
-  description: PortableTextBlock[];
+  dates: string;
+  description: string;
   technologies: string[];
+  images: {
+    light: JobImage;
+    dark?: JobImage;
+  };
 };

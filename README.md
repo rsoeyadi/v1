@@ -1,10 +1,17 @@
+# Portfolio Website
 
-# Portfolio Website 
+[ryansoeyadi.com](https://ryansoeyadi.com/) is built with Next.js, TypeScript, React, and Tailwind CSS.
 
-Visit my portfolio website at [www.ryansoeyadi.com](https://ryansoeyadi.com/). This is a Next.js 13 application built with TypeScript, React, and Tailwind CSS. The application is hooked up to Sanity Studio where I have defined schemas to update information easily.
+## Editing the homepage
 
+Edit [app/data/portfolio.tsx](app/data/portfolio.tsx) to update the portrait, About paragraphs, or work experience. Jobs and technology pills appear in array order. Each job has a light image and an optional dark image.
 
-## 🔗 Contact
-[![linkedin](https://img.shields.io/badge/linkedin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ryan-soeyadi/)
+Store images in [public/images](public/images) and reference them as `/images/filename`. For job images, use the file’s actual width and height.
 
+## Development
 
+Run `yarn install --frozen-lockfile` and `yarn dev` to preview the site. Check changes with `yarn lint` and `yarn build`.
+
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/ryan-soeyadi/)

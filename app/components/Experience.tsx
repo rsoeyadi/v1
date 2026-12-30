@@ -1,25 +1,12 @@
-import { getJobs } from "@/sanity/sanity-utils";
+import { jobs } from "@/app/data/portfolio";
 import JobCard from "./JobCard";
 
-export default async function Experience() {
-  const jobs = await getJobs();
-
+export default function Experience() {
   return (
     <div>
-      {jobs.map(
-        ({ _id, company, position, description, images, dates, technologies }) => (
-          <JobCard
-            key={_id}
-            company={company}
-            position={position}
-            description={description}
-            imgSource={images}
-            imgAlt={`${company} ${position}`}
-            dates={dates}
-            technologies={technologies}
-          />
-        )
-      )}
+      {jobs.map((job) => (
+        <JobCard key={`${job.company}-${job.dates}`} {...job} />
+      ))}
     </div>
   );
 }
