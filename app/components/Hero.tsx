@@ -1,6 +1,7 @@
 import { portrait } from "@/app/data/portfolio";
 import SocialLinks from "./SocialLinks";
 import Image from "next/image";
+import Link from "next/link";
 import Navigation from "./Navigation";
 import DarkModeButton from "./DarkMode";
 
@@ -13,7 +14,7 @@ export default function Hero() {
       "
       >
         <h1 className="text-3xl sm:text-4xl font-bold">
-          <a href="/">Ryan Soeyadi</a>
+          <Link href="/" prefetch={false}>Ryan Soeyadi</Link>
         </h1>
         <h2 className="mt-3 text-xl sm:text-xl font-medium">
           Software Engineer
