@@ -1,20 +1,10 @@
-"use client";
-import { useTheme } from "next-themes";
 import { FaMoon, FaSun } from "react-icons/fa";
 
-const DarkModeButton = () => {
-  const { resolvedTheme, setTheme } = useTheme();
-
+export default function DarkModeButton() {
   return (
-    <button
-      type="button"
-      aria-label="Toggle color theme"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-    >
+    <button id="theme-toggle" type="button" aria-label="Toggle color theme">
       <FaSun aria-hidden="true" className="dark:hidden" />
       <FaMoon aria-hidden="true" className="hidden dark:block" />
     </button>
   );
-};
-
-export default DarkModeButton;
+}

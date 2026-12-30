@@ -28,6 +28,7 @@ export default function Hero() {
             className="aspect-square rounded-full object-cover"
             width={200}
             height={200}
+            unoptimized
             priority
           />
         </div>

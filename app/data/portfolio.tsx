@@ -1,7 +1,14 @@
 import type { Job } from "@/types/Job";
+import headshot from "@/public/images/ryan-soeyadi.webp";
+import passwordLight from "@/public/images/1password-light.avif";
+import passwordDark from "@/public/images/1password-dark.avif";
+import gamesLight from "@/public/images/nyt-games-light.avif";
+import gamesDark from "@/public/images/nyt-games-dark.avif";
+import careLight from "@/public/images/nyt-care-light.avif";
+import careDark from "@/public/images/nyt-care-dark.avif";
 
 export const portrait = {
-  src: "/images/ryan-soeyadi.webp",
+  src: headshot,
   alt: "Ryan Soeyadi Headshot",
 };
 
@@ -40,10 +47,7 @@ export const jobs: Job[] = [
     dates: "November 2026 - present",
     description: "Full-time · Remote",
     technologies: ["TypeScript", "React", "Rust", "Go", "GraphQL"],
-    images: {
-      light: { src: "/images/1password-light.avif", width: 1080, height: 428 },
-      dark: { src: "/images/1password-dark.avif", width: 1080, height: 428 },
-    },
+    images: { light: passwordLight, dark: passwordDark },
   },
   {
     company: "The New York Times",
@@ -52,10 +56,7 @@ export const jobs: Job[] = [
     description:
       "I worked on the NYT Games team. I developed features like paywalls, CTAs, UI improvements, onboarding flows, retention experiments, and messaging systems to improve user experience and drive growth.",
     technologies: ["React", "TypeScript", "Redux", "GraphQL"],
-    images: {
-      light: { src: "/images/nyt-games-light.avif", width: 1080, height: 428 },
-      dark: { src: "/images/nyt-games-dark.avif", width: 1080, height: 427 },
-    },
+    images: { light: gamesLight, dark: gamesDark },
   },
   {
     company: "The New York Times",
@@ -64,9 +65,6 @@ export const jobs: Job[] = [
     description:
       "I worked in Care, where I developed new features for NYT's next generation of their proprietary customer care agent application.",
     technologies: ["React", "TypeScript", "tRPC", "GraphQL", "Next.js 12"],
-    images: {
-      light: { src: "/images/nyt-care-light.avif", width: 1080, height: 301 },
-      dark: { src: "/images/nyt-care-dark.avif", width: 1080, height: 301 },
-    },
+    images: { light: careLight, dark: careDark },
   },
 ];

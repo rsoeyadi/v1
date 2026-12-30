@@ -1,8 +1,4 @@
-type JobImage = {
-  src: string;
-  width: number;
-  height: number;
-};
+import type { StaticImageData } from "next/image";
 
 export type Job = {
   company: string;
@@ -11,7 +7,7 @@ export type Job = {
   description: string;
   technologies: string[];
   images: {
-    light: JobImage;
-    dark?: JobImage;
+    light: StaticImageData;
+    dark?: StaticImageData;
   };
 };

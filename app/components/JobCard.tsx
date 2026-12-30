@@ -10,30 +10,28 @@ export default function JobCard({
   technologies,
 }: Job) {
   const { light, dark } = images;
-  // Match the page gutters, the gap between columns, and the 1280px layout cap.
-  const sizes = "(min-width: 1024px) calc(min(640px, 50vw) - 6.5rem), (min-width: 860px) calc(50vw - 3.5rem), calc(100vw - 3rem)";
 
   return (
     <div
       className="rounded overflow-hidden shadow-md hover:-translate-y-1 hover:scale-105 duration-300 hover:shadow-lg mb-10 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700"
       tabIndex={0}
     >
-      <div className="grid">
+      {/* Lazy images hidden with display:none wait until their theme is selected. */}
+      <div style={{ aspectRatio: `${light.width} / ${light.height}` }}>
         <Image
-          {...light}
-          sizes={sizes}
-          quality={78}
+          src={light}
           alt={`${company} ${position}`}
-          className={`col-start-1 row-start-1 h-auto w-full${dark ? " transition-opacity duration-300 dark:opacity-0" : ""}`}
+          loading="lazy"
+          unoptimized
+          className={`w-full h-full object-cover${dark ? " dark:hidden" : ""}`}
         />
         {dark && (
           <Image
-            {...dark}
-            sizes={sizes}
-            quality={78}
-            alt=""
-            aria-hidden
-            className="col-start-1 row-start-1 h-auto w-full opacity-0 transition-opacity duration-300 dark:opacity-100"
+            src={dark}
+            alt={`${company} ${position}`}
+            loading="lazy"
+            unoptimized
+            className="hidden dark:block w-full h-full object-cover"
           />
         )}
       </div>
